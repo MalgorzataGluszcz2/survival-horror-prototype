@@ -6,10 +6,10 @@ public class PlayerController : MonoBehaviour
 {
     [SerializeField] private float _speed = 2f;
     [SerializeField] private float _mouseSensivity = 0.15f;
-    [SerializeField] private Transform _camerraPosition;
+    [SerializeField] private Transform _cameraPosition;
+    float _cameraRotationX = 0f;
     Vector2 _moveInput;
     Vector2 _lookInput;
-    Vector3 _direction;
     Rigidbody _rb;
 
     void Awake()
@@ -19,16 +19,9 @@ public class PlayerController : MonoBehaviour
         Cursor.visible = false;
     }
 
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
-    {
-        
-    }
-
-    // Update is called once per frame
     void Update()
     {
-        
+        CameraLook();
     }
 
     void FixedUpdate()
@@ -44,6 +37,18 @@ public class PlayerController : MonoBehaviour
     void OnLook(InputValue value)
     {
         _lookInput = value.Get<Vector2>();
+    }
+
+    void CameraLook()
+    {
+        // Player rotation (left/right) y coordinate
+        float lookingAround = _lookInput.x * _mouseSensivity;
+        transform.Rotate(Vector3.up * lookingAround);
+
+        // Player rotation (up/down) x coordinate
+        _cameraRotationX -= _lookInput.y * _mouseSensivity;
+        _cameraRotationX = Mathf.Clamp(_cameraRotationX, -85, 85);
+        _cameraPosition.localRotation = Quaternion.Euler(_cameraRotationX, 0, 0);
     }
 
     void Movement()
