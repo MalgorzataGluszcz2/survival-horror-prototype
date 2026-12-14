@@ -26,9 +26,7 @@ public class PickUpObject : MonoBehaviour
     void Update()
     {
         if (_isPlayerInRange && Keyboard.current.eKey.wasPressedThisFrame)
-        {
             PickUp();
-        }
     }
 
     void PickUp()
