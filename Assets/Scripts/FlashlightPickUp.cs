@@ -1,7 +1,7 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
 
-public class PickUpObject : MonoBehaviour
+public class FlashlightPickUp : MonoBehaviour
 {
     [SerializeField] private GameObject _flashlightInPlayerHands;
     bool _isPlayerInRange = false;
